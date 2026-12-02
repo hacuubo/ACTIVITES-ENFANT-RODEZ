@@ -54,7 +54,13 @@ def strip_html(s):
     s = re.sub(r'<[^>]+>', ' ', s or '')
     return html.unescape(re.sub(r'\s+', ' ', s)).strip()
 
+# Kefesh nomme « Vieussens » le quartier du stade Paul-Lignon et « Combelles » le centre équestre :
+# tous deux sont sur la commune de Rodez (resp. Sainte-Radegonde pour Combelles-Mas Ruas).
+ALIASES = {'Vieussens': 'Rodez', 'Paul-Lignon': 'Rodez', 'Paul Lignon': 'Rodez', 'Amphitheatre': 'Rodez'}
+
 def guess_city(address):
+    for alias, commune in ALIASES.items():
+        if re.search(r'\b' + re.escape(alias) + r'\b', address or '', flags=re.I): return commune
     for c in sorted(COMMUNES, key=len, reverse=True):
         if re.search(r'\b' + re.escape(c) + r'\b', address or '', flags=re.I): return c.replace('Onet le Château', 'Onet-le-Château').replace('Luc la Primaube', 'Luc-la-Primaube')
     return (address or '').split()[-1] if address else ''
@@ -96,11 +102,14 @@ def normalize(it, section_key):
 def same(a, b):
     """a = événement Kefesh normalisé, b = événement de data/events.json."""
     if a['date'] != b['date'] and not (b.get('end_date') and b['date'] <= a['date'] <= b['end_date']): return False
+    # la commune doit concorder quand Kefesh la connaît (évite d'apparier deux salles homonymes)
+    if a.get('city') and norm(a['city']) and norm(a['city']) != norm(b.get('city')): return False
     ta, tb = norm(a['title']), norm(b['title'])
     ratio = difflib.SequenceMatcher(None, ta, tb).ratio()
-    if ratio >= 0.6 or ta in tb or tb in ta: return True
+    if ratio >= 0.6 or (min(len(ta), len(tb)) >= 8 and (ta in tb or tb in ta)): return True
     same_place = norm(a['venue'])[:12] == norm(b.get('venue'))[:12] or (a['lat'] and abs(a['lat'] - float(b['lat'])) < 0.0015 and abs(a['lng'] - float(b['lng'])) < 0.002)
-    return bool(same_place and (a.get('time') or '') == (b.get('time') or '') and ratio >= 0.35)
+    # seconde branche durcie : 0.35 confondait deux ateliers différents du même lieu à la même heure
+    return bool(same_place and (a.get('time') or '') == (b.get('time') or '') and ratio >= 0.55)
 
 def main():
     ap = argparse.ArgumentParser()
@@ -108,17 +117,21 @@ def main():
     ap.add_argument('--out', help='fichier JSON des événements manquants')
     ap.add_argument('--dump', help='fichier JSON de tous les événements Kefesh normalisés')
     ap.add_argument('--events', default=str(ROOT / 'data' / 'events.json'))
+    ap.add_argument('--since', help='début de la fenêtre de veille (défaut : aujourd\'hui)')
+    ap.add_argument('--until', help='fin de la fenêtre de veille : ignore les fiches postérieures')
     args = ap.parse_args()
 
     ours = json.loads(pathlib.Path(args.events).read_text(encoding='utf-8')).get('events', [])
-    today = str(datetime.date.today())
+    today = args.since or str(datetime.date.today())
     seen, kefesh = set(), []
     for key in (['enfants', 'agenda'] if args.all else ['enfants']):
         for it in fetch_section(SECTIONS[key]):
             if it.get('id') in seen: continue
             seen.add(it.get('id'))
             n = normalize(it, key)
-            if n['date'] and (n['end_date'] or n['date']) >= today: kefesh.append(n)
+            if not n['date'] or (n['end_date'] or n['date']) < today: continue
+            if args.until and n['date'] > args.until: continue
+            kefesh.append(n)
     kefesh.sort(key=lambda e: (e['date'], e['time'] or ''))
     if args.dump: pathlib.Path(args.dump).write_text(json.dumps(kefesh, ensure_ascii=False, indent=2), encoding='utf-8')
 
