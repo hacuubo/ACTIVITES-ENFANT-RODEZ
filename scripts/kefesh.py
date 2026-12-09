@@ -101,7 +101,21 @@ def normalize(it, section_key):
 
 def same(a, b):
     """a = événement Kefesh normalisé, b = événement de data/events.json."""
-    if a['date'] != b['date'] and not (b.get('end_date') and b['date'] <= a['date'] <= b['end_date']): return False
+    if a['date'] == b['date']:
+        pass
+    elif b.get('end_date') and b['date'] <= a['date'] <= b['end_date']:
+        # une fiche longue (expo, serie mensuelle) ne couvre la date Kefesh que si ses jours concordent :
+        # sans ce controle, une serie mensuelle homonyme passait pour appariee a chaque occurrence (REX 02/12)
+        dow = b.get('days_of_week')
+        if dow:
+            try:
+                if datetime.date.fromisoformat(a['date']).isoweekday() not in dow: return False
+            except ValueError:
+                return False
+        elif (a.get('time') or '') != (b.get('time') or ''):
+            return False
+    else:
+        return False
     # la commune doit concorder quand Kefesh la connaît (évite d'apparier deux salles homonymes)
     if a.get('city') and norm(a['city']) and norm(a['city']) != norm(b.get('city')): return False
     ta, tb = norm(a['title']), norm(b['title'])
