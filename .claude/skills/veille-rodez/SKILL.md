@@ -128,7 +128,8 @@ Donner en 10 lignes maximum : nombre total d'événements, nouveaux, supprimés,
 - **Programmes publiés tardivement** : stages MJC (≈3 semaines avant les vacances), Halloween au Haras de Rodez et Noël à Rodez (marché place Foch, patinoire, village du Père Noël : publication en novembre), patinoire d'Onet, Téléthon, animations Aquavallon des vacances. Les rechercher explicitement à chaque veille tant qu'ils ne sont pas publiés.
 - **Cirques de passage** : rechercher `cirque Rodez <mois> <année>` et les pages Facebook publiques via la recherche ; aucun n'était annoncé au 19/09/2026.
 - **Nominatim** renvoie parfois 429 : attendre 2 s et réessayer ; si un lieu est introuvable, géocoder la mairie et le signaler dans `description`.
-- Exclus car au-delà de 20 km : Espalion (Calmont d'Olt), Salmiech, Villefranche-de-Rouergue, Conques, Naucelle.
+- Exclus car au-delà de 20 km : Espalion (Calmont d'Olt), Villefranche-de-Rouergue, Conques, Naucelle.
+  ⚠️ **Salmiech figurait à tort dans cette liste** : il est à **18,6 km**, donc EN ZONE (corrigé le 16/12/2026).
 - **Sport (collecte du 20/09/2026)** : calendriers de courses fiables pour les épreuves enfants : le-sportif.com, running.life, gotrail.run, jogging-international.net ; matchs de rugby : rodez-rugby.com + rugbyamateur.fr ; judo : calendrier judo-jra.ffjudo.com ; poney : poneyvillage.com ; concours équestres Combelles : rodez-tourisme.fr. Bloqués : HelloAsso (403), kikourou.net (403), rodez.asptt.com (403), Facebook (connexion). Les stages vacances du RAF, du Stade Rodez Athlétisme, de la MJC et du P'tit Club sont publiés 3 à 4 semaines avant chaque période : les rechercher à chaque veille. Les animations vacances d'Aquavallon ne sont annoncées que sur les réseaux sociaux : chercher aussi la presse (Centre Presse, La Dépêche) qui les relaie.
 - **Croisement Kefesh (20/09/2026)** : l'API GoodBarber du site répond bien (parfois une connexion réinitialisée : le script réessaie). Sources d'organisateurs bloquées : maisondulivre.com (403), lm-calligraphie.com (403), billetterie.festik.net (JS uniquement) → passer par la presse (12actu.com, lepetitjournal.net) pour confirmer, sinon fiche Kefesh + tag `a-confirmer`. Calendrier du RAF : le site officiel est un widget illisible ; utiliser fotmob.com (heures en UTC, +2 h l'été / +1 h l'hiver) recoupé avec beinsports.com ; une heure « 00:00 » chez beIN signifie « à définir » → laisser `time` à null.
 - **Croisement Kefesh (2e passage, 20/09/2026)** : sur 43 événements Kefesh absents, la quasi-totalité étaient adultes (conférences, soirées bar au Krill, dédicaces littéraires, comedy/impro) → aucun ajouté. Un écart de date signalé par Kefesh pour le match RAF-Montpellier (16/10 chez Kefesh vs 19/10 chez nous) s'est révélé être une erreur de Kefesh (slug d'URL beIN trompeur) : la date 19/10 était correcte, confirmée par fotmob.com et footmercato.net. Ne pas corriger aveuglément sur un simple écart Kefesh : toujours recouper avec au moins deux sources sportives avant de changer une date. **la-baleine.eu** publie parfois un PDF de programmation resté sur l'ancienne saison : vérifier la saison affichée avant d'utiliser une info. **ffhandball.fr / rochandball.com** : calendrier en image/JS illisible par WebFetch, passer par de.rodez-tourisme.fr (Terminkalender) ou rodez-tourisme.fr/agenda pour les dates de matchs (l'heure précise y manque souvent). **eterritoire.fr** : 403. **tourisme-aveyron.com** : certaines fiches d'événements renvoient 410 Gone (contenu expiré) même si trouvées par recherche — ne pas les utiliser comme source si la page ne charge plus.
@@ -2019,3 +2020,281 @@ Donner en 10 lignes maximum : nombre total d'événements, nouveaux, supprimés,
   Dropy au Denys-Puech jusqu'au 30/05, séjour 14-17 ans de la Ville aux vacances d'avril, EGO le cachalot
   à Onet le 09/06. ⚠️ **le musée Fenaille ferme du 30/03 au 10/07/2027** pour travaux : rien à proposer
   après le 29/03 (l'expo Stefan Rinck s'arrête bien le **28/03**, et non le 11/04 comme l'écrit alentoor).
+
+### Veille du 16/12/2026
+
+- **Correction d'une erreur de la procédure elle-même : Salmiech est EN ZONE (18,6 km), pas hors zone.**
+  La liste « Exclus car au-delà de 20 km » plus haut dans ce fichier cite Salmiech à tort ; Nominatim le
+  mesure à **18,75 km** et le REX du 25/11 à 18,6 km. L'orchestrateur avait recopié l'exclusion dans le
+  briefing des agents, et deux agents ont failli écarter le **seul cirque de passage de la fenêtre**
+  (« Cirque Récré Magic avec le Clown Ybos », Salmiech, 23/12, 5 €/7 € avec goûter). ⚠️ **Ne plus écarter
+  Salmiech. Mesurer, ne pas se fier à la liste.** Hors zone confirmés : Sévérac-l'Église (22,0), Ségur (21,8),
+  Vimenet (28,7), Rignac (23,7), Le Père Noël à la Transformerie de Laissac (21,4 — mais la médiathèque de
+  Laissac, 19,8, et la place du Foirail, 20,1, restent retenues).
+- **`12actu.com` : le paramètre `?categorie=` est passé en 403 Cloudflare**, alors que **`?page=N` nu répond
+  200** en `curl -sSL` avec un UA Chrome. Deux agents l'ont constaté indépendamment. **Nouveaux repères de
+  pagination (ils glissent d'environ 1 page par jour)** : p. 1 ≈ 16/12, p. 16 ≈ 31/12, p. 17-39 = janvier,
+  p. 41-59 = février, p. 60-77 = mars, **p. 82 = 07/04**, p. 95 = 30/04. ⚠️ **une fiche `/agenda/<slug>` peut
+  rediriger (301) vers un article sans rapport** : les données de la liste (JSON-LD) sont justes, la page de
+  détail non — recouper avant d'en faire une `source`.
+- **Piège du calendrier FFA : `frmsaison=2026|2027` rend l'année civile 2026.** L'URL du REX du 07/10
+  (`bases.athle.fr/asp.net/liste.aspx?…&frmsaison=2026|2027`) donne les dates **de l'an dernier** (Détox du
+  causse « 04 janvier », Laissac Biathlon « 18 janvier »). La bonne URL est
+  **`https://www.athle.fr/bases/liste.aspx?frmbase=calendrier&frmmode=1&frmespace=0&frmdepartement=012&frmsaison=2027`**
+  (`bases.athle.fr` redirige 302 vers `www.athle.fr/bases/`).
+- **`rugbyamateur.fr` lu par WebFetch MENT** : il inverse recevant/visiteur et normalise les horaires
+  (« Saint-Orens reçoit Rodez » le 28/02, « 15 h 00 » le 07/03 — deux prompts différents, même erreur).
+  Le site est 403 Cloudflare en curl, donc WebFetch est la seule route : **ne plus le croire seul.**
+  **Remplacement validé : `12actu.com/sport/rugby/rodez-rugby/calendrier-resultats?team=rodez-rugby-{m1,m2,f1}-2026&journee=N`**
+  (curl + UA navigateur), net et fiable. La base avait raison, aucune correction appliquée.
+  ⚠️ **le REX du 30/09 qui fait de `rugbyamateur.fr` la source qui « fait foi » est donc à nuancer.**
+- **🔴 Les deux meilleurs relais Tourinsoft des REX du 25/11 et du 09/12 sont morts** :
+  `pontdesalars.fr/agenda/<slug>/` et `lemonastere.fr/fiche/agenda/<slug>/` répondent **200 avec un corps de
+  0 à 20 octets** sur toute fiche valide (31 slugs testés par deux agents, avec et sans `--compressed`,
+  slash final, http1.1) — et **404 pour une fiche inconnue, donc le code retour ne révèle pas la panne**.
+  Seules les racines `/agenda/` répondent encore.
+  **🟢 Remplacement validé, c'est le relais universel : `https://www.tourisme-aveyron.com/fr/diffusio/agenda/<slug-tourinsoft>/` en WebFetch**
+  (100 % JS en curl). Il sert **n'importe quelle** fiche avec son JSON-LD complet (description intégrale,
+  `geo` lat/lng, `offers.price`, `contactPoint`, `dateCreated`/`dateModified`) et son bloc « Ouverture »
+  **rend toute la série de dates** d'une fiche récurrente — c'est ainsi qu'ont été trouvées les 13 séances
+  des Ateliers des sons et les 4 dates d'« Adieu monsieur Haffmann ». 36 fiches lues sans un échec.
+  **Règle de routage des fiches Tourinsoft** : `ville-rodez.fr/fiche/agenda/<slug>` pour les **TFO12202**
+  (Rodez), `rodezagglo.fr/fiche/agenda/<slug>/` pour les autres communes de l'agglo (**TFO12133** Luc,
+  **TFO12090** Druelle-Balsac, **TFO12264** Sébazac, **TFO12176** Onet — que `ville-rodez.fr` déclare
+  « cette fiche n'existe plus »), `tourisme-aveyron.com/fr/diffusio/agenda/` pour tout le reste.
+  ⚠️ `rodezagglo.fr/fiche/agenda/<slug>` répond **410 Gone** pour une fiche hors agglo : **ne pas en conclure
+  que l'événement est supprimé.**
+- **Le Fauteuil Rouge de Baraqueville : le site a été réorganisé et les « ciné-goûter » ont DISPARU.**
+  La programmation n'a pas avancé (toujours 26 séances jusqu'au **03/01**, `article:modified_time` = 29/10).
+  Les slugs ne sont plus recyclés — ce sont de vrais slugs de film (`/cinema/gabin/`) et
+  `/cinema/cine-gouter-le-monde-a-lenvers/` est **404**. **Zéro occurrence de « goûter » dans les 265 Ko de la
+  page et dans les 5 fiches film rouvertes, et plus aucun tarif publié nulle part.** Les fiches de la base qui
+  annoncent un ciné-goûter à 5 € (Ernest et Célestine 16/19/23/12, Billie 26/27/30/12, Gabin 02/01) reposent
+  donc sur une page qui ne le dit plus : **à confirmer au 05 65 71 11 68.**
+- **CGR Rodez : la chasse au ciné-goûter est close après 12 veilles, et c'est prouvé, pas supposé.**
+  `allocine.fr/_/showtimes/theater-W1200/d-<date>/p-<n>/` relu jour par jour du 16 au 23/12 (15 films/jour,
+  ~120 séances) : **le dépouillement de tous les champs `tags`, `experience`, `event` et `comment` ne rend que
+  `InfinityVision`, `3d`, `French`, `Original`, `Accessible`, `Subtitled` — il n'existe aucun champ
+  « événement »**. `allocine.fr/salle/cinema-W1200/avant-premiere/` sert la grille ordinaire (filtre
+  inopérant) et **`cgrcinemas.fr/evenements/` répond « Il n'y a pas d'évènements dans le cinéma sélectionné »**.
+  **Ne plus chercher.**
+- **`merge.py` : 91 disparitions, 8 écrasements réels, 62 restaurations.** Le bilan reste prévisible et
+  `pertes.py` l'attrape intégralement. **Méthode qui a marché cette semaine, à reprendre telle quelle :**
+  1. pour chaque id disparu, chercher dans la sortie un événement **même jour + même heure + même lieu** avec
+     un titre à ratio ≥ 0,72. S'il en existe un, c'est un **jumeau** (deux agents, deux id) → ne pas restaurer.
+     Sinon c'est une **perte** → restaurer depuis le fichier d'agent, sinon depuis `avant.json`.
+  2. ⚠️ **l'exception qui fait tout le piège** : si le « jumeau » survivant figure aussi au bloc
+     `IDS ECRASES`, ce n'est pas un jumeau — c'est une fiche voisine **écrasée sur place**, et il faut alors
+     restaurer **les deux** (remettre son propre contenu à l'id écrasé, puis réinsérer l'id disparu).
+     8 cas cette semaine, tous des paires du même jour au même endroit : la projection féerique du 18/12 vs
+     son lancement, l'escalade 5-7 ans du 21/12 vs corps-voix-chant, le macramé du 28/12 vs l'éveil théâtral,
+     **les 3 doublés rugby Fédérale 2 / Fédérale B** (17/01, 31/01, 21/02), le **N1M vs la Pré-Nationale du
+     27/02**, et le **volley R1 féminine 16 h vs masculine 19 h du 20/03**.
+- **Motif de perte le plus coûteux, confirmé pour la 2e semaine : deux agents trouvent le même événement et
+  l'émettent sous deux id différents.** **14 paires cette fois** (contes des Conteuses à la coccinelle ×3,
+  Noël au centre équestre de Vors ×3, Gym Mini de Luc ×4, stage Sonia Privat du 03/04 ×3, atelier badge et
+  visite Dropy du 04/04, Bis Repetita, vide-grenier Calandreta, quine AOB Quilles, ROC-GFCA, yoga de Noël,
+  Ronde des crèches). **Le briefing demandait déjà de reprendre l'`id` exact de la base — cela ne couvre pas
+  les événements NOUVEAUX, que personne n'a encore nommés.** Pas de remède en amont : c'est à l'orchestrateur
+  de les apparier après fusion, par le contrôle « même jour + même heure + même lieu ».
+- **`merge.py` a de nouveau écrasé 173 `source_checked`** (81 le 09/12, 76 le 18/11). **L'étape 7 reste
+  obligatoire** et c'est le plus gros chiffre à ce jour. **201 champs** ont dû être réappliqués après fusion.
+- **Arbitrages tranchés cette semaine**
+  - **Atelier gravure sur tétrapack de ZAM : la date du 12/02 était fausse.** ZAM n'a aucun atelier ce jour-là ;
+    les **deux séances sont le même jour, vendredi 26/02** (14 h 30-16 h 30 et 18 h-20 h), **45 € par séance**
+    et non « pour les deux ». L'`id` `…-seance-1_2027-02-12` a été renommé `…-soir_2027-02-26` (il n'avait que
+    deux semaines). Source : `zamcreatif.fr/ateliers?format=json-pretty`.
+  - **Patinoire de l'Athyrium : elle s'arrête le 30/12, pas le 31.** `onet-le-chateau.fr/evenements/patinoire-2/`
+    écrit maintenant « du samedi 19 au mercredi 30 décembre » + « fermeture les 24 et 31 décembre » (la page a
+    changé depuis le 09/12 ; deux lectures WebFetch concordantes). Téléphone : **garder le 05 65 77 25 39 de la
+    base**, un agent proposait le 05 65 77 25 00 (standard de la mairie).
+  - **Les 3 ateliers LM Calligraphie : `a-confirmer` levé.** Page officielle enfin trouvée —
+    `ville-rodez.fr/fiche/agenda/cours-de-calligraphie-latine-rodez_TFO12202-FMA-20260818120228766/` : cycle
+    14/01, 04/02, 04/03, 08/04, 13/05, 10/06, **18 h 30-20 h 30**, 20 € enfant / 25 € adulte, lieu « La Maison -
+    Cécile et Aimé ». `lm-calligraphie.com` reste 403. (Ces 3 fiches venaient du croisement Kefesh du 09/12.)
+  - **« Noël Solidaire » éclaté en dates isolées** (16, 21, 22, 23 et 26/12) conformément à la règle « jamais de
+    plage pour des dates non régulières ». L'`id` de la base est conservé pour le 16/12, `end_date` remise à
+    `null` — **attention, l'agent avait laissé la plage 16→26/12 sur cette fiche, ce qui réaffichait tout.**
+  - **Noël des enfants de Pont-de-Salars (19/12) : 4 corrections** par Centre Presse du 14/12, plus frais que la
+    fiche Tourinsoft du 23/11 qui servait de source — spectacle **« Le Chevalier et le Dragon » par Turlututu &
+    Compagnie** (et non « Le cheval et le dragon »), **à la salle des fêtes**, goûter **17 h 30**, Père Noël
+    **17 h 45**. Deux agents l'ont trouvé indépendamment.
+  - **Les 2 ateliers Soulages du 29/12 sont COMPLET** (`rodez.tickeasy.com`) ; ceux du 31/12 restent ouverts.
+  - **Expo Stefan Rinck** : sa `description` annonçait encore « jusqu'au 11 avril » contre un `end_date` au
+    **28/03**. Réécrite. **Le musée Fenaille ferme du 30/03 au 10/07/2027** (bandeau du site) : rien après le 29/03.
+  - **Nuit de la lecture de Clairvaux (23/01)** : la fiche officielle s'intitule maintenant **« Lecture
+    gourmande »** et non plus « Théâtre à Contre Voix / l'enfance ».
+  - **Le programme Mix'Art 11-17 ans** : la fiche-parapluie `vacances-de-noel-au-mix-art-pour-les-ados_2026-12-21`
+    **supprimée** au profit des 4 fiches journalières (21→24/12), plus précises. Tarif enfin publié : **3 à 10 €
+    par jour selon le quotient CAF**, + 5 € les 22 et 23/12.
+  - **« Gym Mini en famille » (10/02)** : 4 agents, 2 contre 2 sur `booking_required`, tous sur la **même** fiche.
+    Retenu `false` + tag `a-confirmer` : la fiche n'écrit que « Renseignements », jamais « inscription
+    obligatoire » (05 65 42 30 33 / 06 83 27 34 08). **Quand des agents se contredisent sur une seule source,
+    relire la source, pas compter les voix.**
+  - **Doublons de la base résolus** : expo « Monde perçu / Monde révélé » à Bozouls (deux `id`, celui de la base
+    gardé), « Fin, fin et fin » à La Baleine, conte musical « ZAL » à La Primaube, les 3 séances « Billie » et
+    les 3 « Ernest et Célestine » du Fauteuil Rouge, les paires « vacances-12-17-ans-… » / « 12-17 ans : … »,
+    et **`stage-de-noel-mjc-poterie-4-6-ans_2026-12-21` dont le titre disait « dès 7 ans »** : renommé
+    `…-poterie-des-7-ans` (la séance 4-6 ans vit sous `…-poterie-4-a-6-ans`).
+  - **« Marguerite » (18/03), « Concert du Nouvel An » (24/01, COMPLET depuis le 30/11) et l'Amphithéâtre de
+    Rodez en entier** : écartés, rien de jeune public dans la fenêtre. L'arrêté **AG-2026-0891** (lu en image
+    avec `pdftoppm` + Read) donne **toute la saison 2027 du 1er semestre** : aucun spectacle jeune public.
+  - **« Le Carnaval des animaux »** (fiche La Baleine déposée dans le lot de la saison 26-27) annonce « mardi
+    17 mars **2026** » : édition précédente, absente du calendrier de saison. **Le piège du millésime, encore.**
+- **Sources nouvellement utiles**
+  - **`https://www.jds.fr/artistes/rodez-aveyron-football-31071_N`** : calendrier Ligue 2 complet du RAF, dates,
+    horaires et domicile/extérieur jusqu'en mai 2027. **Remplace `fotmob.com/api/data/teams?id=4120`, passé en 401.**
+  - **`https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier_export.php?saison=2026/2027&codent=LILR&calend=COMPLET`** :
+    CSV du volley, 12 réceptions du MJC Rodez dans la fenêtre avec journée et horaire. **C'est lui qui a révélé
+    le doublé féminine 16 h / masculine 19 h du 20/03.**
+  - **`brocabrac.fr/12/<commune>/` et `/12/<commune>/<id>-<slug>`** : JSON-LD avec `geo`, `offers.price` et
+    horaires — **c'est la source primaire derrière les fiches « Brocante » d'alentoor**, et plus fiable que
+    `vide-greniers.org` (qui ignore la commune demandée et sert un rayon fixe de 41 dates).
+  - **`https://nuitsdelalecture.fr/api/map/evenement?id=<id>`** (query string, pas `/evenement/<id>` qui est en
+    404) : détail complet en GeoJSON, avec `field_age`. ⚠️ **les timestamps valent minuit Paris, l'API ne donne
+    jamais l'heure** — elle n'est lisible que dans `field_texte`. 4 669 points cette semaine (3 518 le 09/12),
+    **exactement 3 en zone** : Rodez 21/01, Bozouls 22/01 (18 h 30, 2-5 ans, 05 65 48 51 52), Clairvaux 23/01.
+  - **`ville-rodez.fr/uploads/<AAAA>/<MM>/DEC<AAAA>-<n>-Mediatheque-<slug>.pdf`** : les **décisions du maire**
+    « contrat de cession de spectacle » annoncent les spectacles **avant** l'agenda. C'est par là qu'est arrivé
+    « Babil en Scène » du 21/01, seul événement jeune public de janvier à la médiathèque.
+  - **`ville-rodez.fr/quotidien/enfance-jeunesse/jeunesse/activites-extra-scolaires/`** (noter `/quotidien/`,
+    pas `/au-quotidien/`) : tous les PDF/JPG jeunesse en cours et les téléphones.
+    **`/au-quotidien/solidarite/les-maisons-de-quartier/` est en 404.**
+  - **`baraqueville.fr/agenda/<slug>/`** : les fiches ne portent **que l'affiche en JPEG**
+    (`wp-content/uploads/<AAAA>/<MM>/<slug>.jpeg`) — WebFetch n'en tire rien, il faut extraire l'URL de l'image
+    du HTML puis la lire avec l'outil **Read**. ⚠️ **l'agenda ne fait plus qu'UNE page** : `?pagenum=2` et `=3`
+    renvoient le même fichier (md5 identique) ou « No data was found ». 10 fiches jusqu'au 06/03.
+  - **`mjc-onet.com/wp-sitemap.xml`** → `mec-events-sitemap.xml` (92 fiches) : preuve d'absence pour la MJC
+    d'Onet. ⚠️ `www.mjc-onet.com` est en 301, utiliser le domaine sans `www` ou `-L`. **Et le slug
+    `/download/mixartvacshiver/` ment : il sert le programme de décembre.**
+  - **`mjcrodez.fr/wordpress/wp-admin/admin-ajax.php`, `action=loadmore_agenda`** (`max_page` = 4 cette semaine) ;
+    **`mjcrodez.mapado.com/` (racine) rend les 36 stages JPS2 en une requête** avec date, heure et tranche d'âge :
+    la façon la plus économique de re-vérifier les 36 fiches MJC.
+  - **`zamcreatif.fr/ateliers?format=json-pretty`** (Squarespace) : les 26 produits avec titre, URL et
+    date + horaire en clair dans l'`excerpt`. Fiches détail en `/ateliers/p/<slug>`.
+  - **`alentoor.fr/<commune>/agenda/activites-enfants`** (et `?p=N`) : la rubrique enfants remarche.
+    ⚠️ les slugs valides sont **`/druelle`** et **`/laissac`**, pas `/druelle-balsac` ni `/laissac-severac-l-eglise` (404).
+  - `la-baleine.eu/programmations-sitemap.xml` (WebFetch ; **curl tombe en `Recv failure` sur tout le domaine**) :
+    153 fiches avec date de dépôt — la façon la plus rapide de voir toute la saison.
+  - **`bozouls.fr/fr/vivre-bozouls/culture-loisirs/calendrier-des-manifestations`** : calendrier mois par mois en
+    texte, plus complet que `/fr/actualites/agenda` (5 fiches). **`moyrazes.fr` : les actualités de la commune
+    sont dans « À la une » de l'accueil, avec une affiche JPG dans `uploads/sites/9/<AAAA>/<MM>/` — son
+    `/agenda` ne liste QUE les communes voisines et ne prouve aucune absence pour Moyrazès.**
+- **Sources nouvellement bloquées ou dégradées**
+  - **`mediatheque.ville-rodez.fr` : 503 en WebFetch et « connection reset by peer » en curl, sur `/`, `/agenda`
+    et `/agenda/`, après 4 tentatives étalées sur la session par deux agents.** Passer par la pagination de
+    `ville-rodez.fr/agenda/`.
+  - **`ladepeche.fr/communes/<commune>/` répond 200 mais sert le fil régional entier** (Toulouse, Gaillac, Lot)
+    sans filtrer : 485 URL sur 12 pages, **0 événement aveyronnais**. Inutilisable.
+  - **`centrepresseaveyron.fr/aveyron/<commune>/` reste la meilleure route et la source la plus fraîche**
+    (335 articles sur 16 communes, 2 corrections d'horaire cette semaine) mais **les pages se recouvrent
+    fortement** et la pagination est morte.
+  - **`onet-le-chateau.fr` : 418 anti-DDoS en curl sur les pages ET sur `/wp-json` (403 avec UA), 200 en WebFetch.**
+    ⚠️ **ses slugs `/evenements/<slug>/` sont recyclés d'une édition à l'autre** : la fiche « Un mercredi
+    autrement » du 16/12 affiche aujourd'hui « mercredi 28 octobre 2026 ». **Toujours recouper la date sur la
+    liste `/evenements/`** (4 pages / 37 fiches cette semaine, pas 9/104).
+  - **`rodezaveyronfootball.com` : 403 en curl sur toutes ses pages** → WebFetch ; et le tableau de
+    `/classement-calendrier-2026-2027-ligue-2-bkt/` est **chargé en JS, donc vide** (seule la D3F est lisible).
+  - **`rodezagglo.fr/agenda/?id1[currentPage]=N` renvoie une image JPEG de 4 627 octets** pour toutes les pages :
+    le chemin à paginer est bien `/informations-pratiques/agenda-des-manifestations/?id1[currentPage]=N`
+    (15 pages, 224 fiches).
+  - Nouveaux blocages : `conservatoire.rodezagglo.fr` (502 proxy), `lespetitsdebrouillards-occitanie.org` (502),
+    `sonia-privat.fr` (502), `hexagone-mineral.fr` (pas de DNS), `espace-archeologique-montrozier.fr` (pas de DNS),
+    `moyrazes.fr/agenda/<slug>` (erreur WordPress 500), `starting11.com` (403), `worldfootball.net` (402),
+    `www.domaine-combelles.com` (502 — **le bon domaine est `domainedecombelles.com`**), `combelles.com` (site
+    parking, le vrai est `combelles-equitation.fr`), `reseau.bibliotheque.baraqueville.fr` (7 médiathèques,
+    **0 animation datée**). `terramemoria` / Terra Memoria : fiche tourisme-aveyron en **410 Gone**.
+  - **« Maison du Peuple » : la salle de ce nom est à MILLAU, pas à Rodez** — à retirer de la liste des lieux
+    de la famille B, elle fait perdre une recherche chaque semaine.
+  - ⚠️ **`fotmob.com` affiche les coups d'envoi en UTC** : « 19:00 » = 20 h à Paris. Ne pas corriger un horaire
+    de Ligue 2 sur cette base.
+- **Absences établies avec chiffres (ne pas re-chercher avant la date indiquée)**
+  - **Vacances d'hiver (06→22/02) : 7e constat, robinet toujours fermé.** MJC de Rodez : `agenda-sitemap.xml`
+    **298 fiches** sans `lastmod` > 18/11 hors spectacles, `actualite-sitemap.xml` **82 actualités**,
+    **44 billetteries Mapado / 36 titres JPS2 / 0 JPS3**, `/stages-vacances` affiche encore octobre ; MJC d'Onet
+    **92 fiches, 0 fiche 2027** ; Aubéria **417 URL au sitemap, rien après le 30/12** ; Escapades Créatives
+    **5 ateliers, rien après le 18/12** ; les 3 musées **38 fiches d'agenda, 0 atelier « Mes vacances au musée »** ;
+    sport **0 stage / 0 porte ouverte / 0 séance d'essai** sur 222 fiches Ville + agglo ; agrégateurs
+    **631 fiches 12actu, 397 alentoor, 96 fest.fr, 89 unidivers : 0**. **Seules nouveautés de février cette
+    semaine : Gym Mini du 10/02, l'atelier famille « Écran et imaginaire » du 10/02 et l'atelier d'Anim'à Moy
+    du 20/02.** ⚠️ **repère historique nouveau : l'actualité « stages février 2026 » de la MJC était datée du
+    02/02/2026** — la publication peut donc être bien plus tardive que le 16/01 espéré. **Reprendre au 13 ou
+    au 20/01, sans compter dessus.**
+  - **Pâques 2027 (28/03) : toujours zéro en zone**, après 631 fiches 12actu, 397 alentoor, 1 392 fiches
+    départementales et 36 fiches vide-greniers. **Acquis utile : `ville-rodez.fr/…/animations/` confirme noir sur
+    blanc « La chasse aux œufs — Rendez-vous aux Haras » mais sans aucune date** : le lieu 2027 est donc connu.
+    La seule de l'Aveyron est à Vimenet le 28/03 (28,7 km). **Repasser fin février.**
+  - **Carnavals 2027 : toujours le seul Luc-la-Primaube (13/03, 15 h).** Aucun arrêté `AG-2027-*` sur les
+    300 derniers fichiers de l'API média (le plus récent est AG-2026-0893 du 11/12) ; la page « animations » de
+    la Ville annonce un carnaval **sans date**. **Galettes des rois et Chandeleur : 0 en zone** sur 305 fiches
+    12actu et 171 fiches en zone de tourisme-aveyron.
+  - **Programmes de janvier des maisons de quartier, centres sociaux, médiathèques et du Patio : toujours rien**
+    (recherche n° 1 de la semaine, 3 agents). API média de la Ville : 300 derniers fichiers + **12 requêtes
+    `search=`** → seul `2026_GourganDEC-PROG.pdf` du 30/11 ; **10 noms de fichiers plausibles testés en direct,
+    10 × 404**. Patio : **45 à 90 médias listés**, dernier programme sept.-déc. 2026. **Les dépôts précédents du
+    programme janvier-mars du Patio datent du 14/01/2026 et du 07/01/2025 → l'attendre à la 1re ou 2e semaine de
+    janvier**, en cherchant aussi des **JPG**, pas seulement des PDF.
+  - **Tarif du programme 12-17 ans des vacances : toujours non publié (7e veille)** — `2026-vacdecembre.jpg`
+    relu à l'image, aucune mention de prix. **Les 8 horaires sont confirmés et concordent avec la base.**
+  - **Ados 11-15 : 0 e-sport, 0 escape game, 0 atelier vidéo/podcast, 0 programme d'espace jeunes** pour Olemps,
+    Sébazac, Le Monastère et Baraqueville, sur **216 fiches olemps.fr + 227 lemonastere.fr + 37 Onet + 10
+    baraqueville.fr + 298 sitemap MJC + 92 MJC Onet**. Seul rendez-vous ados de la fenêtre : « NovAdo fait son
+    cinéma » des 6-7/03, déjà en base.
+  - **Aquavallon : 0 animation, 0 nocturne, 0 stage** (seule la session Aquanat 30/11→20/03, inchangé depuis le
+    09/12). **Rodez Basket : 8e échec, aucune passe dédiée** conformément à la consigne — constaté au passage que
+    `12actu.com/sport/basket` n'a **aucune sous-page club**. **Heures des N3F du ROC : 13e veille sans résultat**
+    (calendrier en image qui ne donne que des week-ends). **Déambulations des Enjoliveurs : 6e veille, le
+    05 65 75 76 77 reste le seul moyen.** **Horaires des visites Famille/Express du musée Soulages : 11e échec,
+    et ce n'est pas un défaut de recherche** — l'étape « sélection de la date » de `rodez.tickeasy.com` est
+    100 % JavaScript et aucun endpoint JSON n'est référencé dans le HTML (05 65 73 82 60).
+- **Croisement Kefesh (16/12)** : **89 fiches dans la fenêtre, 50 appariées, 39 « manquantes »**, dont
+  **11 étaient en réalité déjà en base sous un autre titre** (échecs d'appariement du script : « Découverte des
+  échecs » = `initiation-au-jeu-d-echecs-a-la-ludotheque`, « Faubourg », les 2 gravures de la Galerie Réplique,
+  le stage UpZone, l'atelier du 1er dimanche de janvier, Aurélia, Viva!, et 3 matchs du RAF), **22 écartées
+  comme adultes ou hors cible** (7 ateliers dégustation Trinquons, Les Chevaliers du Fiel, Laurent Boyer,
+  conférence Soulages du 13/01, Café des Langues, goûter allaitement, et 9 soirées de bar) et **6 retenues →
+  7 entrées** : les **4 séances de yoga des Apprentis Sages** des 20/12 et 03/01 (**Kefesh a révélé seul que
+  chaque date porte DEUX créneaux** : yoga enfant 4-11 ans à 9 h 30 à 15 €, yoga famille 3-11 ans à 11 h en duo
+  20 € / trio 25 €, 06 77 86 49 84), le **yoga de Noël de la salle Mirabaï** (22/12, 10 €/enfant, 15 €/famille,
+  06 48 36 57 33), et **les deux rendez-vous du 04/04 au Denys-Puech**. **Kefesh a eu raison seul sur 6 fiches.**
+  Il a aussi confirmé **RAF - Dijon du 02/04** et **ROC - GFCA du 03/04**, que l'élargissement de la fenêtre au
+  07/04 faisait entrer et que les agents A et F ont retrouvés à la source le même jour.
+  - **Les 2 yogas n'ont AUCUNE page officielle** : `sport-sante-rodez.fr` ne mentionne aucun cours enfant (le
+    studio ne fait qu'héberger « Les Apprentis Sages »), et ni l'association ni la salle Mirabaï n'ont de site.
+    → `source` = fiche Kefesh + tag `a-confirmer`. **Les tarifs et les âges viennent du corps de la fiche
+    Kefesh, pas de ses champs** — qui portent le `1-15` par défaut.
+  - **Défaut de `kefesh.py` toujours là, et c'est bien le `venue` qu'il faut exiger** (piste du 09/12) : les
+    visites Dropy des 07/02 et 07/03 au **Denys-Puech** s'apparient à la visite guidée **Nevelson du musée
+    Soulages** (fiche longue 17/10→07/03, `dow=[3,6,7]`, titres à ≥ 0,6). Elles sont en base, donc sans dégât
+    cette fois, mais le masquage est systématique.
+  - **Faux appariement à l'envers** : le « Marché de Noël » du 19/12 **à L'Éphémère** (un bar, « avec les
+    vignerons du collectif Contre-Pente » — donc adulte) a été apparié au **marché de Noël de la place Foch**.
+    Le résultat est juste par accident. **Relire les appariements, pas seulement les manquants** : le contrôle
+    utile est « fiche Kefesh appariée dont le lieu diverge de la fiche de base » (23 cas, 2 à examiner).
+  - Rappel toujours valable : **`age_min: 1 / age_max: 15` est la valeur PAR DÉFAUT de Kefesh.**
+    Et **Kefesh reste fiable sur la commune**, contrairement à alentoor.
+- **Anomalie à corriger dans l'application** : **174 fiches sur 503 (35 %) portent `a-confirmer`**, affiché
+  comme un badge `#a-confirmer` indistinct des autres tags dans `app.js` (ligne 335). Ces fiches ont une date,
+  un horaire ou un tarif non confirmé par une page officielle : **il faudrait les distinguer visuellement**
+  (pastille, mention « à confirmer » sur la carte). Seule anomalie applicative connue, inchangée depuis le 02/12
+  — et la proportion monte (33 % le 09/12).
+- **À rechercher explicitement à la prochaine veille** : les **programmes de janvier** des maisons de quartier,
+  centres sociaux, médiathèques et du Patio (API média de la Ville, chercher `2027_*`, `*MERC*`, `*PROG*`,
+  `*FLY*` **et des JPG** ; `onet-le-chateau.fr/wp-json/wp/v2/media?search=Patio`) ; la **suite de la
+  programmation du Fauteuil Rouge** (arrêtée au 03/01) **et la confirmation des ciné-goûters à 5 €**
+  (05 65 71 11 68) ; le **tarif du programme 12-17 ans** (05 65 75 67 73) ; les **horaires des visites Famille
+  et Express du musée Soulages** (05 65 73 82 60) ; le **calendrier de Rodez Basket** (06 65 12 73 30) et les
+  **heures des N3F du ROC** ; l'**horaire du Noël au centre équestre de Vors** (05 65 71 10 10) ; le **tarif de
+  la formation « Aide ton voisin »** (07 82 59 43 10) ; la **reconfirmation des trois rencontres du 21/03 à
+  Paul-Lignon** (05 65 68 54 52) ; la **12e édition du salon minéraux d'Olemps** des 27-28/03 (`hexagone-mineral.fr`
+  sans DNS). **Les stages des vacances d'hiver : reprendre au 13 ou au 20/01, sans compter dessus (cf. le repère
+  du 02/02/2026). Les chasses aux œufs de Pâques (28/03) : à partir de fin février, et le lieu est déjà connu
+  (les Haras).**
+- **Déjà repérés pour la fenêtre suivante (après le 07/04/2027)** : rugby Fédérale 2 + Fédérale B
+  Rodez - Verne Vergt 11/04 (15 h 15 / 13 h 30) ; D3F Rodez - Olympique Lyonnais 11/04 15 h, Clermont 09/05,
+  Marseille 30/05 ; N1M ROC - US Crauroise 02/05 16 h et 29/05 ; N2 Rodez AF 2 - Castanet 17/04 et
+  OCF - Colomiers 11/04 ; **les 24 h du Monastrail le 10/04 au Monastère** (FFA 357938) ; Trans Aubrac 17-18/04 ;
+  « L'homme canon » au Théâtre des 2 Points 27/04 ; La Baleine « Maldonne » 13/05 et **« EGO le cachalot »
+  09/06** ; Aurélia à Luc-la-Primaube 29/05 ; expo « Bleues » aux Capucines 29/04→26/05 ; **Dropy au
+  Denys-Puech jusqu'au 30/05** avec les 1ers dimanches de mai (02/05) ; marché aux puces de Baraqueville 11/04 ;
+  Estivada de Sébazac 23-25/07. ⚠️ **le musée Fenaille est fermé du 30/03 au 10/07/2027.**
