@@ -2303,6 +2303,19 @@ Donner en 10 lignes maximum : nombre total d'événements, nouveaux, supprimés,
 
 ### Veille du 23/12/2026
 
+- **⚠️ La famille E (agrégateurs et presse) n'a PAS tourné cette semaine.** Son agent est resté bloqué
+  **66 minutes sur une demande d'autorisation d'exécution de commande** sans jamais dépasser sa première
+  étape (« je commence par lire le briefing »), puis a été arrêté. Il n'a produit aucune fiche.
+  **Conséquence à garder en tête pour la veille du 30/12** : le balayage paginé de **12actu, alentoor, fest.fr,
+  unidivers, oazis et Centre Presse** n'a pas eu lieu en tant que tel — les constats d'absence chiffrés qui
+  s'appuient sur 12actu (468 fiches) et sur le relais agglo (175 fiches) viennent de l'agent C, qui a fait ce
+  balayage de son côté, mais **les communes mal couvertes (Flavin, Calmont/Ceignac, Agen-d'Aveyron,
+  Sainte-Radegonde, Druelle-Balsac, Valady, Goutrens, Mayran, Muret-le-Château, Comps-la-Grand-Ville, Arvieu,
+  Salmiech, Le Vibal, Montrozier) n'ont été vues que par les agendas institutionnels**, et la relecture de la
+  presse locale pour les corrections d'horaire n'a pas été faite. **À reprendre en priorité la semaine
+  prochaine.** Enseignement de méthode : **vérifier au bout de 25-30 minutes que chaque agent a réellement
+  commencé** plutôt qu'attendre son rapport — ici, 5 agents sur 6 avaient fini quand le 6e n'avait rien fait.
+
 - **🔴 Erreur du REX du 16/12 corrigée : `lefauteuilrouge.fr` n'est PAS le cinéma de Baraqueville, c'est le
   Fauteuil Rouge de BRESSUIRE (79300, Deux-Sèvres).** 0 occurrence de « Baraqueville » ou « Aveyron » dans ses
   136 Ko, 25 de « Bressuire ». Il sert Ernest et Célestine, Billie et Gabin parce que ce sont des sorties
